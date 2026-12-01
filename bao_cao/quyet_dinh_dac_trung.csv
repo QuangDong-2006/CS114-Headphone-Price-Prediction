@@ -1,0 +1,31 @@
+column,role,decision
+ID,excluded,"Mã truy vết, không phải thuộc tính sản phẩm"
+Brand,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Model,excluded,"Khóa nhóm; tên ngắn, nhiều mức; TF-IDF là thí nghiệm riêng"
+Type,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Connectivity,excluded,Trùng thông tin với Type trong bộ hiện tại
+Driver Type,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Freq Low (Hz),feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Freq High (Hz),feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Impedance (Ω),feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Sensitivity (dB),feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+THD (%),feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Cable Length (m),feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Weight (g),feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Microphone,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Noise Cancellation,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Foldable,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Battery (hrs),feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+BT Version,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Codecs,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Charging Port,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Water Rating,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Color,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Price (USD),target,"Biến mục tiêu, không đưa vào X"
+Release Year,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Warranty (yrs),feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Avg Rating,excluded,Có sau khi nhận đánh giá của người mua
+Review Count,excluded,Có sau khi nhận đánh giá của người mua
+Primary Use,excluded,Chưa rõ cách gán; có nhãn phân khúc như Budget/Everyday
+Form Factor,feature,Giữ; xử lý trong Pipeline theo đúng kiểu
+Open/Closed,feature,Giữ; xử lý trong Pipeline theo đúng kiểu

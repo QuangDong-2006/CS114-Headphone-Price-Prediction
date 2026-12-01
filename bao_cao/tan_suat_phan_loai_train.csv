@@ -1,0 +1,127 @@
+column,value,n_train
+Brand,jbl,69
+Brand,sennheiser,66
+Brand,1more,60
+Brand,akg,59
+Brand,grado,56
+Brand,beyerdynamic,56
+Brand,hifiman,56
+Brand,status audio,55
+Brand,focal,54
+Brand,audio-technica,51
+Brand,philips,51
+Brand,koss,50
+Brand,sony,49
+Brand,skullcandy,49
+Brand,etymotic,47
+Brand,shure,44
+Brand,nothing,36
+Brand,panasonic,36
+Brand,turtle beach,34
+Brand,tribit,33
+Brand,v-moda,32
+Brand,tozo,31
+Brand,monolith,31
+Brand,empire ears,30
+Brand,bang & olufsen,30
+Brand,pioneer,30
+Brand,plantronics,30
+Brand,samsung,29
+Brand,anker soundcore,28
+Brand,earfun,28
+Brand,master & dynamic,28
+Brand,cleer,27
+Brand,mpow,27
+Brand,bowers & wilkins,27
+Brand,64 audio,26
+Brand,steelseries,26
+Brand,marshall,26
+Brand,hyperx,26
+Brand,bose,26
+Brand,oneplus,26
+Brand,rose,25
+Brand,sivga,25
+Brand,creative,25
+Brand,letshuoer,25
+Brand,apple,25
+Brand,monoprice,25
+Brand,jabra,25
+Brand,vision ears,25
+Brand,simgot,24
+Brand,beats,24
+Brand,edifier,23
+Brand,ibasso,23
+Brand,amazfit,23
+Brand,westone,22
+Brand,cca,22
+Brand,wyze,22
+Brand,denon,22
+Brand,meze,22
+Brand,technics,21
+Brand,razer,21
+Brand,jomo audio,21
+Brand,zmf,21
+Brand,audeze,21
+Brand,moondrop,21
+Brand,logitech,21
+Brand,microsoft,20
+Brand,kinera,20
+Brand,thieaudio,19
+Brand,kz,19
+Brand,baseus,19
+Brand,dan clark audio,18
+Brand,sensaphonics,18
+Brand,dunu,17
+Brand,fiio,17
+Brand,tin hifi,17
+Brand,unique melody,16
+Brand,shokz,15
+Brand,truthear,14
+Brand,campfire audio,13
+Brand,ue,13
+Type,Wireless,1369
+Type,Wired,1035
+Driver Type,Dynamic,1327
+Driver Type,Balanced Armature,359
+Driver Type,Planar,332
+Driver Type,Electrostatic,205
+Driver Type,Hybrid,181
+Charging Port,<missing>,1035
+Charging Port,USB-C,884
+Charging Port,Micro-USB,248
+Charging Port,Lightning,237
+Water Rating,None,1126
+Water Rating,IPX4,396
+Water Rating,IPX2,254
+Water Rating,IP55,137
+Water Rating,IPX7,131
+Water Rating,IPX8,127
+Water Rating,IP54,119
+Water Rating,IP57,114
+Color,Pearl White,139
+Color,Brown,133
+Color,Graphite,119
+Color,Silver,117
+Color,Cream,117
+Color,Carbon,111
+Color,Indigo,110
+Color,Sand,109
+Color,Gunmetal,109
+Color,Champagne,109
+Color,White,108
+Color,Dark Green,107
+Color,Black,106
+Color,Forest Green,106
+Color,Rose Gold,105
+Color,Cosmic Black,105
+Color,Red,103
+Color,Matte Black,101
+Color,Midnight Blue,101
+Color,Space Gray,98
+Color,Titanium,96
+Color,Navy,95
+Form Factor,In-Ear,1204
+Form Factor,Over-Ear,1007
+Form Factor,On-Ear,193
+Open/Closed,Closed,2070
+Open/Closed,Open,334

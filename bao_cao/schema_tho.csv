@@ -1,0 +1,31 @@
+column,dtype_read,missing_count,missing_pct,n_unique
+ID,string,0,0.0,3000
+Brand,str,0,0.0,81
+Model,str,0,0.0,1707
+Type,str,0,0.0,2
+Connectivity,str,0,0.0,2
+Driver Type,str,0,0.0,5
+Freq Low (Hz),int64,0,0.0,10
+Freq High (Hz),int64,0,0.0,8
+Impedance (Ω),int64,0,0.0,22
+Sensitivity (dB),float64,0,0.0,274
+THD (%),float64,0,0.0,190
+Cable Length (m),float64,1716,57.199999999999996,6
+Weight (g),float64,0,0.0,646
+Microphone,bool,0,0.0,2
+Noise Cancellation,bool,0,0.0,2
+Foldable,bool,0,0.0,2
+Battery (hrs),float64,1284,42.8,544
+BT Version,str,1284,42.8,6
+Codecs,str,1284,42.8,8
+Charging Port,str,1284,42.8,3
+Water Rating,str,0,0.0,8
+Color,str,0,0.0,22
+Price (USD),int64,0,0.0,83
+Release Year,int64,0,0.0,9
+Warranty (yrs),int64,0,0.0,3
+Avg Rating,float64,0,0.0,19
+Review Count,int64,0,0.0,2180
+Primary Use,str,0,0.0,10
+Form Factor,str,0,0.0,3
+Open/Closed,str,0,0.0,2

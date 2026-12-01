@@ -1,0 +1,33 @@
+{
+  "notebook": "01_chuan_bi_du_lieu",
+  "completed_steps": [
+    "B0",
+    "B2",
+    "B3_preprocessing",
+    "B4"
+  ],
+  "raw_sha256": "f2bab6f5772c4a635bea8ac143eb750f1147fc2e7318f8329babac52ed53362c",
+  "raw_rows": 3000,
+  "clean_rows": 3000,
+  "train_rows": 2404,
+  "test_rows": 596,
+  "n_folds": 5,
+  "holdout_scored": false,
+  "data_source_verified": false,
+  "clean_notebook": "00_lam_sach_du_lieu.ipynb",
+  "eda_notebook": "01a_eda.ipynb",
+  "baseline_rmse_cv_usd": {
+    "linear": 110.64636894666259,
+    "dummy_mean": 131.1665858075442,
+    "dummy_median": 133.98871145498143,
+    "brand_median": 135.77938682054173
+  },
+  "outputs": [
+    "data/abt_gia.csv",
+    "data/split_manifest.json",
+    "bao_cao/quyet_dinh_dac_trung.csv",
+    "bao_cao/baseline_cv.csv",
+    "bao_cao/baseline_fold.csv",
+    "bao_cao/baseline_oof.csv"
+  ]
+}
