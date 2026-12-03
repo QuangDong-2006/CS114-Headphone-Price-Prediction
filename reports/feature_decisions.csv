@@ -1,0 +1,27 @@
+﻿feature,dtype_group,eda_distribution,relation_with_target,issues_detected,proposed_action,rationale
+type,Categorical,"Wired=1.027 (42,8%), Wireless=1.373 (57,2%)",Phân tách giá & bộ feature giữa 2 loại,Structural split & biến gây nhiễu,Biến định tuyến (Router),Tách 2 nhánh Wired và Wireless trong TypeRoutedRegressor
+driver_type,Categorical,"5 loại; Dynamic chiếm 55,5%","Rất mạnh ở Wired (eps2=0,343), yếu ở Wireless (0,002)",Hiệu ứng khác nhau theo nhánh,Giữ + One-Hot + Interaction,Nhân/kết hợp với log1p(impedance_ohm) đặc biệt cho Planar & Electrostatic
+form_factor,Categorical,"In-Ear 49,6%, Over-Ear 42,0%, On-Ear 8,4%","Mạnh ở cả 2 nhánh (Wired 0,133; Wireless 0,043)",Giải thích 3 cụm của weight_g,Giữ + One-Hot + Group Feature,Dùng để chuẩn hóa/tương đối hóa weight_g theo kiểu dáng
+open_closed,Categorical,"Closed 86,4%, Open 13,6%","Khác biệt nhẹ ở Wireless (p<0,001) & Wired",Phân bố lệch nhẹ về Closed,Giữ + Binary (Open=1),"Đơn giản, không tăng chiều dữ liệu"
+brand,Categorical,"80 hãng (Wired 44, Wireless 50, chung 14)",Cần kiểm chứng theo Target Encoding,"Cardinality cao, ít giao nhau giữa 2 nhánh",Giữ + OOF Target Encoding,Fit riêng trong từng nhánh và từng fold CV với smoothing
+water_rating,Categorical,"none 46,6%; Wired chỉ có none/IPX2/IPX4","Wired 0,006; Wireless 0,007","Chuỗi gộp bụi & nước; 73,7% none ở Wired",Tách Ordinal + Binary,Tạo water_level (0..8) và has_dust_protection (IP5x)
+primary_use,Categorical,10 nhóm cân bằng (~9-11%/nhóm),Không đáng kể ở cả 2 nhánh (eps2 ~ 0),Tín hiệu rất yếu,Giữ thử nghiệm / Ablation,Kiểm chứng bằng 5-Fold CV để quyết định giữ hay loại
+color,Categorical,"22 màu phân bố đều (4-5,6%/màu)","Không đáng kể (Overall eps2=0,000)",Cardinality 22 nhưng ít ý nghĩa định giá,Ứng viên loại bỏ / Ablation,Kiểm chứng loại bỏ bằng 5-Fold CV để giảm nhiễu
+bt_version,Categorical,6 mức Wireless (4.2..Multipoint 5.3); Wired='0',"Wireless p=0,443; bị nhiễu '0' khi gộp",Structural zero ở Wired,Chỉ dùng ở nhánh Wireless,Tách bt_version_num (float) + has_multipoint (0/1); bỏ ở Wired
+codecs,Categorical,8 tổ hợp Wireless; Wired='0',"Mạnh ở Wireless (eps2=0,080)",Chuỗi đa nhãn + Structural zero ở Wired,Chỉ dùng ở nhánh Wireless (Multi-Hot),"Tách has_ldac, has_lhdc, has_aptx_adaptive, has_aptx_hd, has_aptx, has_aac + codec_count"
+charging_port,Categorical,"USB-C 64,3% Wireless; Wired='0'","Wireless p=0,942; bị nhiễu '0' khi gộp",Structural zero ở Wired,Chỉ dùng ở nhánh Wireless / Ablation,One-Hot ở Wireless; kiểm chứng bỏ bằng CV
+microphone,Boolean,"Wired 29,9% True; Wireless 100% True","Wired p=0,467; Wireless là hằng số",Hằng số ở Wireless,Chỉ giữ ở nhánh Wired,Loại ở Wireless vì variance = 0
+noise_cancellation,Boolean,"Wired 100% False; Wireless 52,0% True","Mạnh nhất ở Wireless (eps2=0,304)",Hằng số ở Wired,Chỉ giữ ở nhánh Wireless,Loại ở Wired vì variance = 0
+foldable,Boolean,"Wired 11,4% True; Wireless 41,4% True","Có ý nghĩa ở Wired (eps2=0,019) & Wireless (0,005)",Mất cân bằng nhẹ theo type,Giữ nguyên (0/1),Thông tin cơ cấu vật lý hợp lệ cho cả 2 nhánh
+cable_length_m,Numerical,"Wired 1,0-3,0m; Wireless 100% = 0","Wired Pearson=0,231, MI=0,074",Structural zero ở Wireless,Chỉ giữ ở nhánh Wired,"Loại ở Wireless; tránh tương quan giả -0,774 với battery_hrs"
+battery_hrs,Numerical,"Wireless 7,3-79,2h; Wired 100% = 0","Wireless Pearson=0,029, MI=0,000",Structural zero & biến gây nhiễu type,Chỉ giữ ở nhánh Wireless,Loại ở Wired; kiểm chứng đóng góp ở Wireless bằng CV
+weight_g,Numerical,3 cụm rõ theo form_factor (4-542g),"Mạnh ở Wired (MI=0,113) & Wireless (MI=0,036)",Phân bố đa cụm,Giữ + Group-relative weight,Thêm trọng lượng tương đối trong từng nhóm form_factor
+impedance_ohm,Numerical,"8-600 Ohm; skew=3,849; 200 outliers",Tương quan mạnh trong Planar & Electrostatic,Lệch phải mạnh & ngoại lệ kỹ thuật,Giữ + log1p + Interaction,Dùng log1p(impedance_ohm) và kết hợp với driver_type
+freq_low_hz,Numerical,10 mức rời rạc (4-20 Hz),"Wired MI=0,057; Wireless MI=0,010",Phân bố rời rạc,Giữ + Feature Engineering,Kết hợp tính freq_bandwidth_hz = freq_high_hz - freq_low_hz
+freq_high_hz,Numerical,8 mức rời rạc (20k-50k Hz),"Wired MI=0,037; Wireless MI=0,023",Phân bố rời rạc,Giữ + Feature Engineering,Tạo freq_bandwidth_hz và cờ is_hires_freq (>=40kHz)
+sensitivity_db,Numerical,"90,0-117,9 dB; phân bố cân đối",Tương quan yếu ở cả 2 nhánh,Biên độ hẹp,Giữ nguyên / Ablation,"Giữ làm baseline, kiểm chứng giữ/bỏ bằng CV"
+thd_percent,Numerical,"0,001-0,020%; skew=0,389","Yếu (Wireless MI=0,019; Wired MI=0,000)",Tín hiệu tuyến tính yếu,Giữ nguyên / Ablation,Kiểm chứng với mô hình cây và tuyến tính
+release_year,Numerical,2016-2024 (Wireless chỉ từ >=2018),Tương quan rất yếu với giá,Wireless thiếu năm 2016-2017,Giữ + product_age,Thử product_age = 2024 - release_year
+warranty_yrs,Numerical,"1, 2, 3 năm (rời rạc)","MI nhẹ (Wired 0,032; Wireless 0,018)",Rời rạc ít mức,Giữ nguyên,Phản ánh phân khúc bảo hành
+avg_rating,Numerical,"3,2-5,0; tập trung quanh 4,3",MI ~ 0 ở cả 2 nhánh,Rủi ro prediction-time availability,Giữ thử nghiệm / Ablation,So sánh CV có vs không có thông tin đánh giá sau bán
+review_count,Numerical,"11-71.748; skew=5,286; 228 outliers",MI ~ 0 ở cả 2 nhánh,Lệch phải rất mạnh + rủi ro availability,log1p + Ablation,Áp dụng log1p(review_count) và kiểm chứng bằng Ablation Study
