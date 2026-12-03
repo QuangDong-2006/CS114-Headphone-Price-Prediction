@@ -18,5 +18,6 @@ Brand hiện tại đang có 80 hãng, nên ta sẽ tìm cách để phân cụm
 - Phát hiện type và connectivity cung cấp thông tin trùng lặp -> loại bỏ connectivity và giữ lại type.
 
 Giữ nguyên các feature và sample còn lại.
+- Sau khi EDA thì nhận thaasya việc phân tích wire và wireless lầ không hợp lý vì không thể điền phần dữ liệu mầ wire không có trong wireless vì sẽ bị lệch phân phối rất là nặng nên ta, lựa chọn rút gọnlại chhỉ sử type = wireless
 
 
