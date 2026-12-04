@@ -1,0 +1,12 @@
+Branch,Experiment,Status,Accepted,Config,MAE,RMSE,R2,MAE_CV,MAE_std
+Wireless,Baseline,baseline,True,{},55.63000728332119,70.61861705682297,0.22556503528820582,55.63285938646142,1.236907251383832
+Wireless,WL7c_Weight_2.0,accepted,True,"{""feature_weight"": 2.0}",52.337946103423164,66.0966208823203,0.32156999042368495,52.33774567757431,1.6437251377709114
+Wireless,WL7b_Weight_1.5,skipped_conflicting_option,False,"{""feature_weight"": 1.5}",,,,,
+Wireless,WL2_MinMaxScaler,accepted,True,"{""feature_weight"": 2.0, ""scaler"": ""minmax""}",52.04369992716679,65.72227426302625,0.32923297794564355,52.040724556306905,1.6749945358004907
+Wireless,WL8_LogTarget,accepted,True,"{""feature_weight"": 2.0, ""log_target"": true, ""scaler"": ""minmax""}",51.90674430980955,65.84354896025899,0.3267552146095577,51.90491193857357,1.4588106730519586
+Wireless,WL4_Bandwidth,rejected,False,"{""add_bandwidth"": true, ""feature_weight"": 2.0, ""log_target"": true, ""scaler"": ""minmax""}",51.91956197585342,65.84697853605208,0.3266850785312949,51.917649155482,1.4612168313858243
+Wireless,WL3_OneHotCodecs,rejected,False,"{""codec_multi"": false, ""feature_weight"": 2.0, ""log_target"": true, ""scaler"": ""minmax""}",51.90962691703257,65.84503672702276,0.32672478968418295,51.90748160877971,1.4778175364861015
+Wireless,WL6_Brand,rejected,False,"{""add_brand"": true, ""feature_weight"": 2.0, ""log_target"": true, ""scaler"": ""minmax""}",52.29649069991612,65.98303976009545,0.3238996294633476,52.29526324864865,1.4675646618486773
+Wireless,WL5_LogReviews,accepted,True,"{""add_reviews"": true, ""feature_weight"": 2.0, ""log_target"": true, ""scaler"": ""minmax""}",51.885343634318005,65.92194048835964,0.3251511666629746,51.88204772931414,1.8499691385892616
+Wireless,WL1_StandardScaler,skipped_conflicting_option,False,"{""add_reviews"": true, ""feature_weight"": 2.0, ""log_target"": true, ""scaler"": ""standard""}",,,,,
+Wireless,WL7a_Weight_0.5,skipped_conflicting_option,False,"{""add_reviews"": true, ""feature_weight"": 0.5, ""log_target"": true, ""scaler"": ""minmax""}",,,,,

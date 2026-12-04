@@ -1,0 +1,122 @@
+{
+    "train_sha256": "7821d5783677c8cd4d9ff63f402b571731262dc8b78d9ae3622f5e16b50fc56b",
+    "folds_sha256": "2a8d9cfdcddab6b8344e32d4ecb8a75a246301d290d741547945147eaa9edc42",
+    "n_splits": 5,
+    "random_state": 42,
+    "train_samples": 2400,
+    "wired_samples": 1027,
+    "wireless_samples": 1373,
+    "fixed_knn": {
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+    },
+    "selection_metric": "MAE_CV",
+    "source_feature_config": {
+        "Wired": {
+            "scaler": "minmax",
+            "add_bandwidth": true,
+            "feature_weight": 0.5
+        },
+        "Wireless": {
+            "feature_weight": 2.0,
+            "scaler": "minmax",
+            "log_target": true,
+            "add_reviews": true
+        }
+    },
+    "selection_method": "round1 KNN grid + round2 top5 joint feature weighting",
+    "k_values": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        15,
+        21,
+        25,
+        31,
+        41,
+        51,
+        61
+    ],
+    "p_values": [
+        1,
+        2
+    ],
+    "neighbor_weights": [
+        "uniform",
+        "distance"
+    ],
+    "feature_weight_values": {
+        "Wired": [
+            0.25,
+            0.5,
+            0.75,
+            1.0,
+            1.5
+        ],
+        "Wireless": [
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0
+        ]
+    },
+    "top_n_round1": 5,
+    "round1_candidates_per_branch": 52,
+    "round2_candidates_per_branch": 25,
+    "grid_cv_fits_total": 770,
+    "grid_refit": false,
+    "sklearn_version": "1.8.0",
+    "pandas_version": "3.0.2",
+    "numpy_version": "2.3.5",
+    "selected_cv_metrics": {
+        "Wired": {
+            "MAE": 92.02336903602726,
+            "RMSE": 126.31069404984464,
+            "R2": 0.4845043228850986,
+            "MAE_CV": 92.00540560673404,
+            "MAE_std": 4.2553917401518415
+        },
+        "Wireless": {
+            "MAE": 51.885343634318005,
+            "RMSE": 65.92194048835964,
+            "R2": 0.3251511666629746,
+            "MAE_CV": 51.88204772931414,
+            "MAE_std": 1.8499691385892616
+        },
+        "Overall": {
+            "MAE": 69.06107367079943,
+            "RMSE": 96.50520100930635,
+            "R2": 0.4761065521827855,
+            "MAE_CV": 69.06107367079942,
+            "MAE_std": 1.406148889204892
+        }
+    },
+    "tuned_cv_metrics": {
+        "Wired": {
+            "MAE": 88.27514257894003,
+            "RMSE": 119.95200869862582,
+            "R2": 0.5350996911649948,
+            "MAE_CV": 88.26970115469855,
+            "MAE_std": 1.8647776398261442
+        },
+        "Wireless": {
+            "MAE": 49.7205868674473,
+            "RMSE": 63.08288640670117,
+            "R2": 0.3820267889835436,
+            "MAE_CV": 49.72348305129431,
+            "MAE_std": 2.012553463731304
+        },
+        "Overall": {
+            "MAE": 66.21872383232358,
+            "RMSE": 91.8349041412065,
+            "R2": 0.5255864533597016,
+            "MAE_CV": 66.21872383232358,
+            "MAE_std": 1.4078648841644636
+        }
+    }
+}

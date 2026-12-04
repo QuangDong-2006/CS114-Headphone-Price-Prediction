@@ -1,0 +1,12 @@
+Branch,Experiment,Status,Accepted,Config,MAE,RMSE,R2,MAE_CV,MAE_std
+Wired,Baseline,baseline,True,{},97.56183057448881,134.63083066204302,0.41435581500876595,97.54524591882623,4.227138095412584
+Wired,W2_MinMaxScaler,accepted,True,"{""scaler"": ""minmax""}",92.32132424537488,126.87582962924442,0.4798811725001966,92.3120574302607,2.6455500042465556
+Wired,W7b_Weight_1.5,rejected,False,"{""feature_weight"": 1.5, ""scaler"": ""minmax""}",92.70691333982474,127.24394836425893,0.47685863865299694,92.70029272437833,2.020136832833778
+Wired,W7c_Weight_2.0,rejected,False,"{""feature_weight"": 2.0, ""scaler"": ""minmax""}",92.70691333982474,127.24394836425893,0.47685863865299694,92.70029272437833,2.020136832833778
+Wired,W4_Bandwidth,accepted,True,"{""add_bandwidth"": true, ""scaler"": ""minmax""}",92.29016553067186,126.86846188563521,0.47994157787311087,92.28113955586456,2.6284101446500805
+Wired,W5_LogReviews,rejected,False,"{""add_bandwidth"": true, ""add_reviews"": true, ""scaler"": ""minmax""}",93.23271665043816,127.75794115719164,0.4726237186335962,93.2252429943414,5.197703148889181
+Wired,W1_StandardScaler,skipped_conflicting_option,False,"{""add_bandwidth"": true, ""scaler"": ""standard""}",,,,,
+Wired,W6_Brand,rejected,False,"{""add_bandwidth"": true, ""add_brand"": true, ""scaler"": ""minmax""}",94.25511197663097,130.96968884554892,0.4457746629739283,94.24079159734809,4.493166786622913
+Wired,W3_NoLogImpedance,rejected,False,"{""add_bandwidth"": true, ""log_impedance"": false, ""scaler"": ""minmax""}",92.44401168451802,126.85582827939677,0.4800451479187535,92.42909779642828,4.342421190514139
+Wired,W8_LogTarget,rejected,False,"{""add_bandwidth"": true, ""log_target"": true, ""scaler"": ""minmax""}",94.01599367453215,128.78484363649483,0.4641116759676316,94.01032571007042,2.5933759589116185
+Wired,W7a_Weight_0.5,accepted,True,"{""add_bandwidth"": true, ""feature_weight"": 0.5, ""scaler"": ""minmax""}",92.02336903602726,126.31069404984464,0.4845043228850986,92.00540560673404,4.2553917401518415

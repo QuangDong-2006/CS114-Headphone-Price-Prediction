@@ -1,0 +1,161 @@
+{
+    "train_sha256": "7821d5783677c8cd4d9ff63f402b571731262dc8b78d9ae3622f5e16b50fc56b",
+    "folds_sha256": "2a8d9cfdcddab6b8344e32d4ecb8a75a246301d290d741547945147eaa9edc42",
+    "n_splits": 5,
+    "random_state": 42,
+    "train_samples": 2400,
+    "wired_samples": 1027,
+    "wireless_samples": 1373,
+    "fixed_knn": {
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+    },
+    "selection_metric": "MAE_CV",
+    "best_knn_config": {
+        "Wired": {
+            "feature_config": {
+                "scaler": "minmax",
+                "add_bandwidth": true,
+                "feature_weight": 1.0
+            },
+            "knn_params": {
+                "n_neighbors": 21,
+                "p": 1,
+                "weights": "uniform"
+            },
+            "selection_round": 2,
+            "MAE_CV": 88.26970115469855,
+            "MAE_std": 1.8647776398261442
+        },
+        "Wireless": {
+            "feature_config": {
+                "feature_weight": 2.0,
+                "scaler": "minmax",
+                "log_target": true,
+                "add_reviews": true
+            },
+            "knn_params": {
+                "n_neighbors": 41,
+                "p": 2,
+                "weights": "uniform"
+            },
+            "selection_round": 1,
+            "MAE_CV": 49.72348305129431,
+            "MAE_std": 2.012553463731304
+        }
+    },
+    "source_config_sha256": "3b016f7e084e238fe92ceab0de555ca846368051e7186b52b14887f5af13b098",
+    "model_path": "models/knn/type_routed_knn.joblib",
+    "model_sha256": "7e817bd7d2837a22e8c1a7790b2512b06c6c48522efaeb582b64e9054921a7a9",
+    "model_size_bytes": 71299,
+    "module_sha256": {
+        "src/features/knn_features.py": "337985caffa6430ea6a9c4ce7a0c3583e854e88b689a75fa231ccab8f2f1386f",
+        "src/models/type_routed_knn.py": "2e0bca908141d3a48f172aaa9ff3b37f03ab30ccb6fab3c13a5f547fe655008a",
+        "src/models/knn_experiment.py": "cc1364cde0f5fe2813bff225054a74c2facccc5b068b83ccd1f59e574faa6de1"
+    },
+    "input_columns": [
+        "brand",
+        "type",
+        "driver_type",
+        "freq_low_hz",
+        "freq_high_hz",
+        "impedance_ohm",
+        "sensitivity_db",
+        "thd_percent",
+        "cable_length_m",
+        "weight_g",
+        "microphone",
+        "noise_cancellation",
+        "foldable",
+        "battery_hrs",
+        "bt_version",
+        "codecs",
+        "charging_port",
+        "water_rating",
+        "color",
+        "release_year",
+        "warranty_yrs",
+        "avg_rating",
+        "review_count",
+        "primary_use",
+        "form_factor",
+        "open_closed"
+    ],
+    "input_dtypes": {
+        "brand": "str",
+        "type": "str",
+        "driver_type": "str",
+        "freq_low_hz": "int64",
+        "freq_high_hz": "int64",
+        "impedance_ohm": "int64",
+        "sensitivity_db": "float64",
+        "thd_percent": "float64",
+        "cable_length_m": "float64",
+        "weight_g": "float64",
+        "microphone": "bool",
+        "noise_cancellation": "bool",
+        "foldable": "bool",
+        "battery_hrs": "float64",
+        "bt_version": "str",
+        "codecs": "str",
+        "charging_port": "str",
+        "water_rating": "str",
+        "color": "str",
+        "release_year": "int64",
+        "warranty_yrs": "int64",
+        "avg_rating": "float64",
+        "review_count": "int64",
+        "primary_use": "str",
+        "form_factor": "str",
+        "open_closed": "str"
+    },
+    "target": "price_usd",
+    "target_unit": "USD",
+    "sklearn_version": "1.8.0",
+    "pandas_version": "3.0.2",
+    "numpy_version": "2.3.5",
+    "joblib_version": "1.5.3",
+    "python_version": "3.14.4",
+    "tuned_cv_metrics": {
+        "Wired": {
+            "MAE": 88.27514257894003,
+            "RMSE": 119.95200869862582,
+            "R2": 0.5350996911649948,
+            "MAE_CV": 88.26970115469855,
+            "MAE_std": 1.8647776398261442
+        },
+        "Wireless": {
+            "MAE": 49.7205868674473,
+            "RMSE": 63.08288640670117,
+            "R2": 0.3820267889835436,
+            "MAE_CV": 49.72348305129431,
+            "MAE_std": 2.012553463731304
+        },
+        "Overall": {
+            "MAE": 66.21872383232358,
+            "RMSE": 91.8349041412065,
+            "R2": 0.5255864533597016,
+            "MAE_CV": 66.21872383232358,
+            "MAE_std": 1.4078648841644636
+        }
+    },
+    "common_features": [
+        "freq_high_hz",
+        "weight_g",
+        "warranty_yrs",
+        "form_factor",
+        "open_closed"
+    ],
+    "control_settings": {
+        "scaler": "minmax",
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform",
+        "target": "USD"
+    },
+    "test_used": false,
+    "fit_on_full_train": true,
+    "joblib_roundtrip_passed": true,
+    "cv_note": "Same folds used for selection; development scores, not independent test evaluation."
+}

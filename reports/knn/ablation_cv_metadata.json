@@ -1,0 +1,19 @@
+{
+    "train_sha256": "7821d5783677c8cd4d9ff63f402b571731262dc8b78d9ae3622f5e16b50fc56b",
+    "folds_sha256": "2a8d9cfdcddab6b8344e32d4ecb8a75a246301d290d741547945147eaa9edc42",
+    "n_splits": 5,
+    "random_state": 42,
+    "train_samples": 2400,
+    "wired_samples": 1027,
+    "wireless_samples": 1373,
+    "fixed_knn": {
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+    },
+    "selection_metric": "MAE_CV",
+    "selection_method": "single-factor ablation + greedy forward combination",
+    "sklearn_version": "1.8.0",
+    "pandas_version": "3.0.2",
+    "numpy_version": "2.3.5"
+}

@@ -1,0 +1,33 @@
+{
+    "Wired": {
+        "feature_config": {
+            "scaler": "minmax",
+            "add_bandwidth": true,
+            "feature_weight": 1.0
+        },
+        "knn_params": {
+            "n_neighbors": 21,
+            "p": 1,
+            "weights": "uniform"
+        },
+        "selection_round": 2,
+        "MAE_CV": 88.26970115469855,
+        "MAE_std": 1.8647776398261442
+    },
+    "Wireless": {
+        "feature_config": {
+            "feature_weight": 2.0,
+            "scaler": "minmax",
+            "log_target": true,
+            "add_reviews": true
+        },
+        "knn_params": {
+            "n_neighbors": 41,
+            "p": 2,
+            "weights": "uniform"
+        },
+        "selection_round": 1,
+        "MAE_CV": 49.72348305129431,
+        "MAE_std": 2.012553463731304
+    }
+}
