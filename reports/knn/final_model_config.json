@@ -12,47 +12,186 @@
         "weights": "uniform"
     },
     "selection_metric": "MAE_CV",
+    "config_schema_version": 2,
     "best_knn_config": {
         "Wired": {
             "feature_config": {
-                "scaler": "minmax",
-                "add_bandwidth": true,
-                "feature_weight": 1.0
+                "builder": "legacy",
+                "options": {
+                    "scaler": "minmax",
+                    "add_bandwidth": true,
+                    "feature_weight": 1.0
+                }
             },
             "knn_params": {
-                "n_neighbors": 21,
-                "p": 1,
-                "weights": "uniform"
-            },
-            "selection_round": 2,
-            "MAE_CV": 88.26970115469855,
-            "MAE_std": 1.8647776398261442
-        },
-        "Wireless": {
-            "feature_config": {
-                "feature_weight": 2.0,
-                "scaler": "minmax",
-                "log_target": true,
-                "add_reviews": true
-            },
-            "knn_params": {
-                "n_neighbors": 41,
+                "n_neighbors": 32,
                 "p": 2,
                 "weights": "uniform"
             },
-            "selection_round": 1,
-            "MAE_CV": 49.72348305129431,
-            "MAE_std": 2.012553463731304
+            "selection_round": 2,
+            "MAE_CV": 87.49544889980052,
+            "MAE_std": 3.177707838776482,
+            "RMSE_CV": 118.38969988732856,
+            "R2_CV": 0.5454469136231225
+        },
+        "Wireless": {
+            "feature_config": {
+                "builder": "v2",
+                "options": {
+                    "scaler": "minmax",
+                    "log_impedance": true,
+                    "add_bandwidth": false,
+                    "add_reviews": true,
+                    "add_brand": false,
+                    "feature_weight": 2.5,
+                    "log_target": true,
+                    "codec_multi": true,
+                    "relative_weight": true,
+                    "codec_count": false,
+                    "product_age": true,
+                    "bt_encoding": "numeric",
+                    "water_encoding": "numeric",
+                    "drop_features": []
+                }
+            },
+            "knn_params": {
+                "n_neighbors": 37,
+                "p": 2,
+                "weights": "distance"
+            },
+            "selection_round": 2,
+            "MAE_CV": 49.43710273951585,
+            "MAE_std": 1.8983891773055828,
+            "RMSE_CV": 62.4820215158529,
+            "R2_CV": 0.3931756326212872
         }
     },
-    "source_config_sha256": "3b016f7e084e238fe92ceab0de555ca846368051e7186b52b14887f5af13b098",
+    "final_model_schema_version": 2,
+    "tuning_schema_version": 2,
+    "fitted_feature_counts": {
+        "Wired": 16,
+        "Wireless": 26
+    },
+    "expected_features": {
+        "Wired": 16,
+        "Wireless": 26
+    },
+    "model_name": "Tuned KNN V2",
+    "final_fit_summary": [
+        {
+            "Branch": "Wired",
+            "Builder": "legacy",
+            "Training_Samples": 1027,
+            "Number_of_Features": 16,
+            "K": 32,
+            "p": 2,
+            "Neighbor_Weights": "uniform",
+            "Feature_Weight": 1.0,
+            "Log_Target": false
+        },
+        {
+            "Branch": "Wireless",
+            "Builder": "v2",
+            "Training_Samples": 1373,
+            "Number_of_Features": 26,
+            "K": 37,
+            "p": 2,
+            "Neighbor_Weights": "distance",
+            "Feature_Weight": 2.5,
+            "Log_Target": true
+        }
+    ],
+    "n_control_models": 8,
+    "single_knn_control": {
+        "best_config": {
+            "K": 32,
+            "p": 2,
+            "Neighbor_Weights": "uniform",
+            "Scaler": "minmax",
+            "Log_Target": false,
+            "selection_round": 2,
+            "MAE_CV": 67.75846354166666,
+            "MAE_std": 1.455642572055483,
+            "RMSE_CV": 92.82498701303021,
+            "R2_CV": 0.5143304402725397,
+            "unique_candidates": 387,
+            "grid_cv_fits": 1935,
+            "reproduction_atol": 0.01,
+            "reproduced_metrics": {
+                "MAE": 67.75924479166666,
+                "RMSE": 92.86169540926902,
+                "R2": 0.5149184635043116,
+                "MAE_CV": 67.75924479166666,
+                "MAE_std": 1.4541408416291195
+            },
+            "reproduction_differences": {
+                "MAE_CV": 0.0007812500000028422,
+                "MAE_std": -0.00150173042636359
+            },
+            "fold_reproduction": [
+                {
+                    "Fold": 1,
+                    "GridSearchCV_MAE": 68.037109375,
+                    "Reproduced_MAE": 68.037109375,
+                    "Difference": 0.0,
+                    "Absolute_Difference": 0.0
+                },
+                {
+                    "Fold": 2,
+                    "GridSearchCV_MAE": 67.99934895833333,
+                    "Reproduced_MAE": 67.99934895833333,
+                    "Difference": 0.0,
+                    "Absolute_Difference": 0.0
+                },
+                {
+                    "Fold": 3,
+                    "GridSearchCV_MAE": 64.96028645833333,
+                    "Reproduced_MAE": 64.96419270833333,
+                    "Difference": 0.00390625,
+                    "Absolute_Difference": 0.00390625
+                },
+                {
+                    "Fold": 4,
+                    "GridSearchCV_MAE": 68.76953125,
+                    "Reproduced_MAE": 68.76953125,
+                    "Difference": 0.0,
+                    "Absolute_Difference": 0.0
+                },
+                {
+                    "Fold": 5,
+                    "GridSearchCV_MAE": 69.02604166666667,
+                    "Reproduced_MAE": 69.02604166666667,
+                    "Difference": 0.0,
+                    "Absolute_Difference": 0.0
+                }
+            ],
+            "near_optimal_candidates": 1
+        },
+        "cv_metrics": {
+            "MAE": 67.75924479166666,
+            "RMSE": 92.86169540926902,
+            "R2": 0.5149184635043116,
+            "MAE_CV": 67.75924479166666,
+            "MAE_std": 1.4541408416291195
+        },
+        "coarse_candidates": 312,
+        "fine_candidates": 75,
+        "selection_metric": "MAE_CV"
+    },
+    "architecture_review_required": false,
+    "single_minus_routed_oof_mae": 2.0350378063423875,
+    "source_tuning_metadata_sha256": "948f52e85a28ff1f4ca8f8a81a83833e3e948ca40a8baa79082c0973728fcdb0",
+    "source_tuning_comparison_sha256": "b34b4e2458cc83ad8d5eb22cf4ebf63c9b3dd07ba8500a7e78d7986be46cff5a",
+    "source_feature_config_sha256": "20c318316905f479d593c818f4bd63151b37869d6ce08f1a176aea89357860c7",
+    "source_config_sha256": "c5dbb0403f4601721c8c234f9c081d39362b00c1ed20e12790ed40b87a671a81",
     "model_path": "models/knn/type_routed_knn.joblib",
-    "model_sha256": "7e817bd7d2837a22e8c1a7790b2512b06c6c48522efaeb582b64e9054921a7a9",
-    "model_size_bytes": 71299,
+    "model_sha256": "ece19bc97fa4657eb8657c892febe6dcbcd278a6108f14693bc777cfbd7d330c",
+    "model_size_bytes": 79859,
     "module_sha256": {
         "src/features/knn_features.py": "337985caffa6430ea6a9c4ce7a0c3583e854e88b689a75fa231ccab8f2f1386f",
         "src/models/type_routed_knn.py": "2e0bca908141d3a48f172aaa9ff3b37f03ab30ccb6fab3c13a5f547fe655008a",
-        "src/models/knn_experiment.py": "cc1364cde0f5fe2813bff225054a74c2facccc5b068b83ccd1f59e574faa6de1"
+        "src/models/knn_experiment.py": "cc1364cde0f5fe2813bff225054a74c2facccc5b068b83ccd1f59e574faa6de1",
+        "src/models/knn_feature_v2.py": "15bc20b8d989c7d3ea3898f922bd455eccdc2033bf1a46a99a22912d6c0ab629"
     },
     "input_columns": [
         "brand",
@@ -119,25 +258,25 @@
     "python_version": "3.14.4",
     "tuned_cv_metrics": {
         "Wired": {
-            "MAE": 88.27514257894003,
-            "RMSE": 119.95200869862582,
-            "R2": 0.5350996911649948,
-            "MAE_CV": 88.26970115469855,
-            "MAE_std": 1.8647776398261442
+            "MAE": 87.50152142161636,
+            "RMSE": 118.4710909555241,
+            "R2": 0.5465080730664797,
+            "MAE_CV": 87.49544889980052,
+            "MAE_std": 3.177707838776482
         },
         "Wireless": {
-            "MAE": 49.7205868674473,
-            "RMSE": 63.08288640670117,
-            "R2": 0.3820267889835436,
-            "MAE_CV": 49.72348305129431,
-            "MAE_std": 2.012553463731304
+            "MAE": 49.43483923144811,
+            "RMSE": 62.51765588017861,
+            "R2": 0.3930514097472788,
+            "MAE_CV": 49.43710273951585,
+            "MAE_std": 1.8983891773055828
         },
         "Overall": {
-            "MAE": 66.21872383232358,
-            "RMSE": 91.8349041412065,
-            "R2": 0.5255864533597016,
-            "MAE_CV": 66.21872383232358,
-            "MAE_std": 1.4078648841644636
+            "MAE": 65.72420698532427,
+            "RMSE": 90.78515628537139,
+            "R2": 0.5363703323530795,
+            "MAE_CV": 65.72420698532426,
+            "MAE_std": 1.533395055782161
         }
     },
     "common_features": [
@@ -154,6 +293,7 @@
         "weights": "uniform",
         "target": "USD"
     },
+    "control_note": "Common/Specific fixed controls; Selected FE and Tuned use saved per-branch settings. Single Full Tuned uses its own search space and budget; no claim of exact equivalence.",
     "test_used": false,
     "fit_on_full_train": true,
     "joblib_roundtrip_passed": true,

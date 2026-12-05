@@ -1,13 +1,29 @@
 {
     "Wired": {
-        "scaler": "minmax",
-        "add_bandwidth": true,
-        "feature_weight": 0.5
+        "builder": "legacy",
+        "options": {
+            "scaler": "minmax",
+            "add_bandwidth": true,
+            "feature_weight": 0.5
+        }
     },
     "Wireless": {
-        "feature_weight": 2.0,
-        "scaler": "minmax",
-        "log_target": true,
-        "add_reviews": true
+        "builder": "v2",
+        "options": {
+            "scaler": "minmax",
+            "log_impedance": true,
+            "add_bandwidth": false,
+            "add_reviews": true,
+            "add_brand": false,
+            "feature_weight": 2.0,
+            "log_target": true,
+            "codec_multi": true,
+            "relative_weight": true,
+            "codec_count": false,
+            "product_age": true,
+            "bt_encoding": "numeric",
+            "water_encoding": "numeric",
+            "drop_features": []
+        }
     }
 }

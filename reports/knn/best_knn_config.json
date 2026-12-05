@@ -1,33 +1,53 @@
 {
     "Wired": {
         "feature_config": {
-            "scaler": "minmax",
-            "add_bandwidth": true,
-            "feature_weight": 1.0
+            "builder": "legacy",
+            "options": {
+                "scaler": "minmax",
+                "add_bandwidth": true,
+                "feature_weight": 1.0
+            }
         },
         "knn_params": {
-            "n_neighbors": 21,
-            "p": 1,
-            "weights": "uniform"
-        },
-        "selection_round": 2,
-        "MAE_CV": 88.26970115469855,
-        "MAE_std": 1.8647776398261442
-    },
-    "Wireless": {
-        "feature_config": {
-            "feature_weight": 2.0,
-            "scaler": "minmax",
-            "log_target": true,
-            "add_reviews": true
-        },
-        "knn_params": {
-            "n_neighbors": 41,
+            "n_neighbors": 32,
             "p": 2,
             "weights": "uniform"
         },
-        "selection_round": 1,
-        "MAE_CV": 49.72348305129431,
-        "MAE_std": 2.012553463731304
+        "selection_round": 2,
+        "MAE_CV": 87.49544889980052,
+        "MAE_std": 3.177707838776482,
+        "RMSE_CV": 118.38969988732856,
+        "R2_CV": 0.5454469136231225
+    },
+    "Wireless": {
+        "feature_config": {
+            "builder": "v2",
+            "options": {
+                "scaler": "minmax",
+                "log_impedance": true,
+                "add_bandwidth": false,
+                "add_reviews": true,
+                "add_brand": false,
+                "feature_weight": 2.5,
+                "log_target": true,
+                "codec_multi": true,
+                "relative_weight": true,
+                "codec_count": false,
+                "product_age": true,
+                "bt_encoding": "numeric",
+                "water_encoding": "numeric",
+                "drop_features": []
+            }
+        },
+        "knn_params": {
+            "n_neighbors": 37,
+            "p": 2,
+            "weights": "distance"
+        },
+        "selection_round": 2,
+        "MAE_CV": 49.43710273951585,
+        "MAE_std": 1.8983891773055828,
+        "RMSE_CV": 62.4820215158529,
+        "R2_CV": 0.3931756326212872
     }
 }

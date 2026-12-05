@@ -12,21 +12,45 @@
         "weights": "uniform"
     },
     "selection_metric": "MAE_CV",
+    "config_schema_version": 2,
+    "tuning_schema_version": 2,
     "source_feature_config": {
         "Wired": {
-            "scaler": "minmax",
-            "add_bandwidth": true,
-            "feature_weight": 0.5
+            "builder": "legacy",
+            "options": {
+                "scaler": "minmax",
+                "add_bandwidth": true,
+                "feature_weight": 0.5
+            }
         },
         "Wireless": {
-            "feature_weight": 2.0,
-            "scaler": "minmax",
-            "log_target": true,
-            "add_reviews": true
+            "builder": "v2",
+            "options": {
+                "scaler": "minmax",
+                "log_impedance": true,
+                "add_bandwidth": false,
+                "add_reviews": true,
+                "add_brand": false,
+                "feature_weight": 2.0,
+                "log_target": true,
+                "codec_multi": true,
+                "relative_weight": true,
+                "codec_count": false,
+                "product_age": true,
+                "bt_encoding": "numeric",
+                "water_encoding": "numeric",
+                "drop_features": []
+            }
         }
     },
-    "selection_method": "round1 KNN grid + round2 top5 joint feature weighting",
-    "k_values": [
+    "source_sha256": {
+        "reports\\knn\\best_feature_config.json": "20c318316905f479d593c818f4bd63151b37869d6ce08f1a176aea89357860c7",
+        "src\\models\\knn_feature_v2.py": "15bc20b8d989c7d3ea3898f922bd455eccdc2033bf1a46a99a22912d6c0ab629",
+        "src\\models\\knn_experiment.py": "cc1364cde0f5fe2813bff225054a74c2facccc5b068b83ccd1f59e574faa6de1",
+        "src\\models\\type_routed_knn.py": "2e0bca908141d3a48f172aaa9ff3b37f03ab30ccb6fab3c13a5f547fe655008a"
+    },
+    "selection_method": "joint coarse + fine grid search + near-optimal analysis",
+    "coarse_k_values": [
         1,
         3,
         5,
@@ -49,7 +73,7 @@
         "uniform",
         "distance"
     ],
-    "feature_weight_values": {
+    "coarse_feature_weights": {
         "Wired": [
             0.25,
             0.5,
@@ -65,10 +89,23 @@
             3.0
         ]
     },
-    "top_n_round1": 5,
-    "round1_candidates_per_branch": 52,
-    "round2_candidates_per_branch": 25,
-    "grid_cv_fits_total": 770,
+    "fine_k_radius": 5,
+    "max_seeds_per_family": 2,
+    "fine_feature_weight_step": {
+        "Wired": 0.1,
+        "Wireless": 0.2
+    },
+    "near_optimal_pct": 0.1,
+    "round1_candidates": {
+        "Wired": 260,
+        "Wireless": 260
+    },
+    "round2_candidates": {
+        "Wired": 396,
+        "Wireless": 420
+    },
+    "total_unique_candidates": 1336,
+    "grid_cv_fits_total": 6680,
     "grid_refit": false,
     "sklearn_version": "1.8.0",
     "pandas_version": "3.0.2",
@@ -82,41 +119,41 @@
             "MAE_std": 4.2553917401518415
         },
         "Wireless": {
-            "MAE": 51.885343634318005,
-            "RMSE": 65.92194048835964,
-            "R2": 0.3251511666629746,
-            "MAE_CV": 51.88204772931414,
-            "MAE_std": 1.8499691385892616
+            "MAE": 50.94541233353494,
+            "RMSE": 65.14268869546456,
+            "R2": 0.3410114101023122,
+            "MAE_CV": 50.94175558585554,
+            "MAE_std": 1.884946838734718
         },
         "Overall": {
-            "MAE": 69.06107367079943,
-            "RMSE": 96.50520100930635,
-            "R2": 0.4761065521827855,
-            "MAE_CV": 69.06107367079942,
-            "MAE_std": 1.406148889204892
+            "MAE": 68.52335463914311,
+            "RMSE": 96.20200417961911,
+            "R2": 0.47939328299626194,
+            "MAE_CV": 68.52335463914311,
+            "MAE_std": 1.5252894483514585
         }
     },
     "tuned_cv_metrics": {
         "Wired": {
-            "MAE": 88.27514257894003,
-            "RMSE": 119.95200869862582,
-            "R2": 0.5350996911649948,
-            "MAE_CV": 88.26970115469855,
-            "MAE_std": 1.8647776398261442
+            "MAE": 87.50152142161636,
+            "RMSE": 118.4710909555241,
+            "R2": 0.5465080730664797,
+            "MAE_CV": 87.49544889980052,
+            "MAE_std": 3.177707838776482
         },
         "Wireless": {
-            "MAE": 49.7205868674473,
-            "RMSE": 63.08288640670117,
-            "R2": 0.3820267889835436,
-            "MAE_CV": 49.72348305129431,
-            "MAE_std": 2.012553463731304
+            "MAE": 49.43483923144811,
+            "RMSE": 62.51765588017861,
+            "R2": 0.3930514097472788,
+            "MAE_CV": 49.43710273951585,
+            "MAE_std": 1.8983891773055828
         },
         "Overall": {
-            "MAE": 66.21872383232358,
-            "RMSE": 91.8349041412065,
-            "R2": 0.5255864533597016,
-            "MAE_CV": 66.21872383232358,
-            "MAE_std": 1.4078648841644636
+            "MAE": 65.72420698532427,
+            "RMSE": 90.78515628537139,
+            "R2": 0.5363703323530795,
+            "MAE_CV": 65.72420698532426,
+            "MAE_std": 1.533395055782161
         }
     }
 }

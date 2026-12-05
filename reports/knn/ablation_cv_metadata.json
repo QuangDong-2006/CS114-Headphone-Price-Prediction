@@ -12,7 +12,16 @@
         "weights": "uniform"
     },
     "selection_metric": "MAE_CV",
-    "selection_method": "single-factor ablation + greedy forward combination",
+    "comparison_improvement_metric": "OOF MAE",
+    "selection_method": "single-factor ablation + greedy + extended ablation + iterative local search",
+    "minimum_improvement_pct": 0.1,
+    "max_local_search_rounds": 4,
+    "reference_year": 2026,
+    "original_experiments": 22,
+    "extended_experiments": 17,
+    "local_search_trial_records": 92,
+    "unique_v2_configurations": 91,
+    "config_schema_version": 2,
     "sklearn_version": "1.8.0",
     "pandas_version": "3.0.2",
     "numpy_version": "2.3.5"

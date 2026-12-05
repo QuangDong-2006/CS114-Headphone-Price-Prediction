@@ -1,0 +1,138 @@
+{
+    "evaluation_schema_version": 2,
+    "model_name": "Tuned KNN V2",
+    "model_path": "models/knn/type_routed_knn.joblib",
+    "model_sha256": "ece19bc97fa4657eb8657c892febe6dcbcd278a6108f14693bc777cfbd7d330c",
+    "train_sha256": "7821d5783677c8cd4d9ff63f402b571731262dc8b78d9ae3622f5e16b50fc56b",
+    "test_sha256": "d94202f6c7c88fab26717ab795b75a2cff7687ec2355a84839b460e616dbf0c5",
+    "source_final_metadata_sha256": "5bc287d0412fa2b1ec78e57e978685f4bfe60da7a6cdb1e881ec09f97f5ad9be",
+    "test_path": "data/split/test.csv",
+    "train_samples": 2400,
+    "test_samples": 600,
+    "test_type_counts": {
+        "Wireless": 343,
+        "Wired": 257
+    },
+    "target": "price_usd",
+    "target_unit": "USD",
+    "best_knn_config": {
+        "Wired": {
+            "feature_config": {
+                "builder": "legacy",
+                "options": {
+                    "scaler": "minmax",
+                    "add_bandwidth": true,
+                    "feature_weight": 1.0
+                }
+            },
+            "knn_params": {
+                "n_neighbors": 32,
+                "p": 2,
+                "weights": "uniform"
+            },
+            "selection_round": 2,
+            "MAE_CV": 87.49544889980052,
+            "MAE_std": 3.177707838776482,
+            "RMSE_CV": 118.38969988732856,
+            "R2_CV": 0.5454469136231225
+        },
+        "Wireless": {
+            "feature_config": {
+                "builder": "v2",
+                "options": {
+                    "scaler": "minmax",
+                    "log_impedance": true,
+                    "add_bandwidth": false,
+                    "add_reviews": true,
+                    "add_brand": false,
+                    "feature_weight": 2.5,
+                    "log_target": true,
+                    "codec_multi": true,
+                    "relative_weight": true,
+                    "codec_count": false,
+                    "product_age": true,
+                    "bt_encoding": "numeric",
+                    "water_encoding": "numeric",
+                    "drop_features": []
+                }
+            },
+            "knn_params": {
+                "n_neighbors": 37,
+                "p": 2,
+                "weights": "distance"
+            },
+            "selection_round": 2,
+            "MAE_CV": 49.43710273951585,
+            "MAE_std": 1.8983891773055828,
+            "RMSE_CV": 62.4820215158529,
+            "R2_CV": 0.3931756326212872
+        }
+    },
+    "test_metrics": {
+        "Wired": {
+            "MAE": 88.72689688715953,
+            "RMSE": 117.3692073740628,
+            "R2": 0.48881763397297817
+        },
+        "Wireless": {
+            "MAE": 49.017378879904584,
+            "RMSE": 61.95451992974532,
+            "R2": 0.3941337323482712
+        },
+        "Overall": {
+            "MAE": 66.02628909301211,
+            "RMSE": 89.97101178441677,
+            "R2": 0.488805426985093
+        }
+    },
+    "dummy_metrics": {
+        "Wired": {
+            "MAE": 121.98443579766537,
+            "RMSE": 169.93590002330737,
+            "R2": -0.07161255315428927
+        },
+        "Wireless": {
+            "MAE": 62.44897959183673,
+            "RMSE": 80.43612898120502,
+            "R2": -0.02125243444245717
+        },
+        "Overall": {
+            "MAE": 87.95,
+            "RMSE": 126.76027243054767,
+            "R2": -0.014722647581042914
+        }
+    },
+    "dummy_strategy": "Median of full Train by headphone type",
+    "test_used": true,
+    "test_provenance": "unverified",
+    "independence_verified": false,
+    "model_refitted": false,
+    "hyperparameter_tuned_on_test": false,
+    "feature_selection_on_test": false,
+    "exact_train_test_overlap_rows": 0,
+    "exact_input_overlap_rows": 0,
+    "price_bins_usd": [
+        0,
+        25,
+        50,
+        100,
+        200,
+        400,
+        "inf"
+    ],
+    "residual_definition": "Actual - Predicted",
+    "sklearn_version": "1.8.0",
+    "numpy_version": "2.3.5",
+    "pandas_version": "3.0.2",
+    "joblib_version": "1.5.3",
+    "python_version": "3.14.4",
+    "report_sha256": {
+        "test_results.csv": "2baa6a9a7bdebcb80f5d7a9d1c6bb3df4bf58cb38f7f168c7535407fd7ca711c",
+        "test_predictions.csv": "ac702fcd0f5eb774c1cb00659a0bbc6ff11fca69dfcdd3373972348719f8d4c5",
+        "cv_test_comparison.csv": "16d39fa63f9d59adf61ac00f18994500ec737ef7c1812c84ff8df6e7f76a0120",
+        "test_dummy_comparison.csv": "65f3de1d67154fa0e53ddbe53a5634c1b5eb41eebb768a0cd1c06d34c7f1d680",
+        "test_price_range_results.csv": "4fafd86dbf0b3e23395f3076e905fba54346bf0300d4677487b24566775d0146",
+        "test_error_summary.csv": "73bbd9cb545fea592afb525dc381f22af968405faa739e2ba471cff7497bda9f",
+        "test_worst_predictions.csv": "f69486ea657ebff6033ba3327265190e703c0ec99b1e6fb433f78822f7d691f1"
+    }
+}
